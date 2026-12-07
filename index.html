@@ -1,0 +1,421 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Copilot Cost Guide</title>
+<link rel="artifact-thumbnail" href="thumb.png">
+<meta name="description" content="What Microsoft 365 Copilot really costs: licences, the new E7 suite and metered agents. Interactive calculator in EUR or USD. A Gofore AI Advisory Brief by Harri Juntunen and Juha Karjalainen.">
+<meta name="author" content="Harri Juntunen, Juha Karjalainen">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Copilot Cost Guide">
+<meta property="og:description" content="What Microsoft 365 Copilot really costs: licences, the new E7 suite and metered agents. Interactive calculator in EUR or USD. A Gofore AI Advisory Brief by Harri Juntunen and Juha Karjalainen.">
+<meta property="og:url" content="https://juntunen-ai.github.io/copilot-cost-guide/">
+<meta property="og:image" content="https://juntunen-ai.github.io/copilot-cost-guide/thumb.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="canonical" href="https://juntunen-ai.github.io/copilot-cost-guide/">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE work: a Gofore AI Advisory Brief for business customers, calm and exact
+   IDEA a Gofore leader page on the economics of Copilot: the price stack, then your own bill
+   PICTURE per-user price stack, E3 to E7, true scale, E7 shown against its à la carte parts
+   COLOUR Gofore brand: white, Deep Blue #0E3D50 ink, Gofore Orange #F7663A for Copilot, lane A salmon/ruby, greys, Silverplanet panels
+   TYPE Cadiz SemiBold + Cadiz Book (Figtree fallback)
+   LAYOUT laptop: headline across, chart two thirds + ruled figures column; phone: headline, chart, figures */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0E3D50);--ink:light-dark(#0E3D50,#ffffff);--mute:light-dark(#637C83,#92B1B8);--rule:light-dark(#D3E3E5,#2b5a6d);--panel:light-dark(#F0F5F5,#0a3242);--red:#F7663A;--slate:light-dark(#637C83,#92B1B8);--link:light-dark(#00839F,#44C1DE);--deep:light-dark(#0E3D50,#D3E3E5);--ent:#FFA471;--a365:#FF73A3;--use:#FFC6DA;--band:light-dark(#0E3D50,#082a38)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Cadiz,Figtree,system-ui,sans-serif;overflow-x:clip}
+h1,h2{font-family:Cadiz,Figtree,system-ui,sans-serif;font-weight:600;letter-spacing:-.02em;line-height:1.08;text-wrap:balance;margin:0}
+h1{font-size:clamp(32px,4.6vw,50px);max-width:22ch}
+h2{font-size:clamp(26px,3vw,34px);margin-bottom:10px}
+h3{font-size:17px;margin:0 0 6px}
+p{margin:0 0 12px;max-width:68ch}
+a{color:var(--link)}
+.wrap{max-width:1240px;margin:0 auto}
+.band{padding-block:clamp(28px,4vw,56px);padding-left:max(5vw,16px);padding-right:max(5vw,16px)}
+.tab{display:block;width:56px;height:10px;background:var(--red);margin-bottom:22px}
+.deck{font-size:18px;color:var(--mute);margin:14px 0 0;max-width:62ch}
+.cur{display:flex;flex-wrap:wrap;gap:10px 22px;align-items:center;margin-top:22px}
+.cur .lab{font-size:14px;font-weight:600;color:var(--mute)}
+.cur .pills{margin:0}
+.top{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,1fr);gap:clamp(20px,3vw,44px);margin-top:22px;border-top:2px solid var(--ink);padding-top:18px}
+.cap{font-weight:600;font-size:15px;margin:0 0 14px}
+.cap span{font-weight:400;color:var(--mute)}
+.row{display:grid;grid-template-columns:minmax(7.5em,12em) minmax(0,1fr) 5.4em;gap:12px;align-items:center;padding:9px 0;border-bottom:1px solid var(--rule)}
+.row:last-of-type{border-bottom:0}
+.rl{font-size:14px;line-height:1.3}
+.rl b{display:block;font-size:15px}
+.trk{position:relative;height:30px}
+.bar{display:flex;height:100%;position:relative;z-index:1}
+.seg{height:100%;display:flex;align-items:center;justify-content:center;font-size:12px;font-weight:600;white-space:nowrap;overflow:hidden;border-right:1px solid var(--bg)}
+.ghost{position:absolute;inset:0 auto 0 0;border:1.5px dashed var(--red);border-left:0}
+.val{text-align:right;font-weight:700;font-variant-numeric:tabular-nums;white-space:nowrap}
+.note{font-size:13px;color:var(--mute);margin-top:10px}
+.key{display:flex;flex-wrap:wrap;gap:6px 16px;font-size:13px;color:var(--mute);margin-top:12px}
+.key i{display:inline-block;width:11px;height:11px;margin-right:6px;vertical-align:-1px}
+.fg{border-bottom:1px solid var(--rule);padding:12px 0}
+.fg:first-child{padding-top:0}
+.fg .n{font-family:Cadiz,Figtree,system-ui,sans-serif;font-size:clamp(30px,3.4vw,40px);font-weight:600;line-height:1;white-space:nowrap}
+.fg .l{font-weight:600;font-size:15px;margin-top:4px}
+.fg .c{font-size:13px;color:var(--mute)}
+.up{color:var(--red);font-weight:600}
+.panel{background:var(--panel)}
+.calc{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:clamp(20px,3vw,40px);margin-top:22px}
+.ctl{display:grid;gap:16px;align-content:start}
+label,.flab{font-weight:600;font-size:15px;display:flex;justify-content:space-between;gap:8px}
+label output{font-weight:700;font-variant-numeric:tabular-nums;white-space:nowrap}
+.hint{font-size:13px;color:var(--mute);margin-top:2px}
+input[type=number]{font:16px Cadiz,Figtree,sans-serif;width:100%;padding:10px 12px;border:1px solid var(--mute);border-radius:4px;background:var(--bg);color:var(--ink);margin-top:6px}
+input[type=range]{width:100%;accent-color:var(--red);height:30px;margin:4px 0 0}
+input:focus-visible,button:focus-visible{outline:3px solid var(--link);outline-offset:2px}
+.pills{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
+.pills button,.btn{font:600 14px Cadiz,Figtree,sans-serif;min-height:44px;padding:0 14px;border:1px solid var(--mute);background:var(--bg);color:var(--ink);border-radius:4px;cursor:pointer}
+.pills button[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.pills button:hover,.btn:hover{border-color:var(--ink)}
+.pills button:disabled{opacity:.4;cursor:not-allowed}
+.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:12px}
+.out{background:var(--bg);padding:clamp(16px,2.4vw,28px);border-top:4px solid var(--red)}
+.big{font-family:Cadiz,Figtree,system-ui,sans-serif;font-size:clamp(40px,6vw,68px);font-weight:600;line-height:1;white-space:nowrap}
+.sub{display:flex;flex-wrap:wrap;gap:4px 22px;margin:8px 0 18px;color:var(--mute);font-size:15px}
+.sub b{color:var(--ink);font-variant-numeric:tabular-nums}
+.strat{display:grid;grid-template-columns:minmax(0,1fr);gap:2px}
+.st{display:grid;grid-template-columns:minmax(9em,15em) minmax(0,1fr) 6.5em;gap:10px;align-items:center;padding:8px 6px;border:0;background:none;color:var(--ink);font:inherit;text-align:left;cursor:pointer;border-radius:4px;min-height:44px}
+.st:hover{background:var(--panel)}
+.st[aria-pressed=true]{background:var(--panel);box-shadow:inset 3px 0 0 var(--red)}
+.st .nm{font-size:14px;line-height:1.3}
+.st .tg{display:inline-block;font-size:12px;font-weight:600;color:var(--red);margin-left:4px}
+.st .trk{height:22px}
+.st .seg{font-size:11px}
+.brk{margin-top:18px;border-top:1px solid var(--rule);padding-top:12px;font-size:14px}
+.brk div{display:flex;justify-content:space-between;gap:10px;padding:3px 0}
+.brk span:last-child{font-variant-numeric:tabular-nums;white-space:nowrap}
+.work{font-size:13px;color:var(--mute);margin-top:10px}
+.ladder{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:0;margin-top:22px;align-items:start}
+.cw{height:150px;display:flex;align-items:flex-end;margin-bottom:12px;border-bottom:2px solid var(--ink)}
+.col{background:var(--red);width:100%}
+.rung{padding:0 14px;border-left:1px solid var(--rule)}
+.rung:first-child{border-left:0;padding-left:0}
+.rung .p{font-family:Cadiz,Figtree,system-ui,sans-serif;font-size:30px;font-weight:600;white-space:nowrap}
+.rung .u{font-size:13px;color:var(--mute)}
+.rung ul{margin:10px 0 0;padding-left:18px;font-size:14px}
+.rung li{margin-bottom:4px}
+.scroll{overflow-x:auto}
+table{border-collapse:collapse;width:100%;font-size:15px}
+th,td{text-align:left;padding:9px 10px;border-bottom:1px solid var(--rule);vertical-align:top}
+th{font-size:13px;color:var(--mute);font-weight:600;border-bottom:2px solid var(--ink)}
+td.r,th.r{text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}
+.cols{display:grid;grid-template-columns:minmax(0,3fr) minmax(0,2fr);gap:clamp(20px,3vw,44px);margin-top:18px}
+.box{background:var(--panel);padding:18px 20px}
+.box p:last-child{margin:0}
+ol.tl{list-style:none;margin:0;padding:0}
+ol.tl li{display:grid;grid-template-columns:8.5em minmax(0,1fr);gap:12px;padding:8px 0;border-bottom:1px solid var(--rule);font-size:15px}
+ol.tl time{font-weight:600;white-space:nowrap}
+.dk{background:var(--band);color:#fff}
+.dk h2,.dk h3{color:#fff}
+.dk ol.tl li{border-bottom-color:rgba(255,255,255,.22)}
+.dk ol.tl time{color:#FFA471}
+.dk b{color:#fff}
+.brand{display:flex;align-items:center;gap:14px;margin-bottom:22px}
+.brand .tab{margin:0}
+.brand span:last-child{font-weight:600;font-size:15px;color:var(--mute)}
+.src{font-size:14px;columns:2;column-gap:40px;padding-left:18px}
+.src li{margin-bottom:6px;break-inside:avoid}
+.small{font-size:13px;color:var(--mute)}
+@media(max-width:900px){.top,.calc,.cols{grid-template-columns:minmax(0,1fr)}.ladder{grid-template-columns:repeat(2,minmax(0,1fr));row-gap:28px}.rung:nth-child(3){border-left:0;padding-left:0}}
+@media(max-width:600px){.cw{height:90px}.row{grid-template-columns:minmax(0,1fr) 4.6em;row-gap:4px}.row .rl{grid-column:1/-1}.row .trk{grid-column:1}.st{grid-template-columns:minmax(0,1fr) 6.2em}.st .nm{grid-column:1/-1}.two{grid-template-columns:minmax(0,1fr)}.ladder{grid-template-columns:minmax(0,1fr)}.rung{border-left:0;padding-left:0}.src{columns:1}table{font-size:13px}th,td{padding:7px 5px}ol.tl li{grid-template-columns:minmax(0,1fr)}.seg{font-size:0}}
+@media(prefers-reduced-motion:no-preference){.seg{transition:flex-basis .35s ease}}
+</style>
+</head>
+<body>
+
+<header class="band">
+ <div class="wrap">
+  <div class="brand"><span class="tab" aria-hidden="true"></span><span>Harri Juntunen &amp; Juha Karjalainen · Gofore AI Advisory Brief · December 2026</span></div>
+  <h1 id="hl">Copilot adds €26.00 a user to E5. E7 bundles it for €91.92, and agents are billed by use on top.</h1>
+  <p class="deck">What Microsoft 365 Copilot costs an enterprise in December 2026: the per-user licences, the new E7 Frontier Suite, and the metered Copilot Credits that pay for agents. List prices on annual commitment, before discounts and VAT.</p>
+  <div class="cur">
+   <span class="lab" id="cL">Prices in</span>
+   <div class="pills cP" role="group" aria-labelledby="cL"><button type="button" data-c="eur">EUR, Finland</button><button type="button" data-c="usd">USD, United States</button></div>
+   <span class="lab" id="tL">Teams</span>
+   <div class="pills tP" role="group" aria-labelledby="tL"><button type="button" data-t="with">Included</button><button type="button" data-t="without">Without Teams (EEA)</button></div>
+  </div>
+
+  <div class="top">
+   <section aria-labelledby="stk">
+    <p class="cap" id="stk"><span class="cn"></span> <span>· E7 against the four products it bundles</span></p>
+    <div id="stack"></div>
+    <div class="key" id="key"></div>
+    <p class="note" id="stN"></p>
+   </section>
+   <aside id="figs" aria-label="Key prices"></aside>
+  </div>
+ </div>
+</header>
+
+<section class="band panel" id="calculator" aria-labelledby="ch">
+ <div class="wrap">
+  <h2 id="ch">What your organisation would pay</h2>
+  <p>Set your headcount, how many people get a Copilot licence, and how much your agents work. Everyone else uses free Copilot Chat and pays per use for agents. Pick a licensing route on the right to see its bill.</p>
+  <div class="calc">
+   <div class="ctl">
+    <div>
+     <label for="n">Employees <output id="nO"></output></label>
+     <input type="number" id="n" min="1" max="500000" step="50" value="1000" inputmode="numeric">
+    </div>
+    <div>
+     <label for="sh">Users with a Copilot licence <output id="shO"></output></label>
+     <input type="range" id="sh" min="0" max="100" step="5" value="30">
+     <div class="pills" id="shP"><button type="button" data-v="10">Pilot 10%</button><button type="button" data-v="30">Power users 30%</button><button type="button" data-v="60">Broad 60%</button><button type="button" data-v="100">Everyone</button></div>
+    </div>
+    <div>
+     <label for="q">Agent questions per Chat-only user / month <output id="qO"></output></label>
+     <input type="range" id="q" min="0" max="200" step="5" value="20">
+     <div class="hint">Grounded in your Microsoft 365 data: 2 credits for the answer + 10 for tenant graph grounding = 12 credits. Free for licensed users.</div>
+    </div>
+    <div class="two">
+     <div>
+      <label for="r">Autonomous agent runs / month</label>
+      <input type="number" id="r" min="0" step="500" value="5000" inputmode="numeric">
+     </div>
+     <div>
+      <label for="a">Actions per run</label>
+      <input type="number" id="a" min="0" max="50" step="1" value="3" inputmode="numeric">
+     </div>
+    </div>
+    <div>
+     <label for="x">Customer-facing agent messages / month</label>
+     <input type="number" id="x" min="0" step="1000" value="10000" inputmode="numeric">
+     <div class="hint">Generative answers from public or uploaded knowledge, 2 credits each. Always billed.</div>
+    </div>
+    <div>
+     <span class="flab" id="mL">How you buy Copilot Credits</span>
+     <div class="pills" id="mP" role="group" aria-labelledby="mL"><button type="button" data-v="payg">Pay-as-you-go</button><button type="button" data-v="pack">Capacity packs</button><button type="button" data-v="p3">Annual pre-purchase</button></div>
+    </div>
+    <div>
+     <span class="flab" id="cL2">Currency and Teams</span>
+     <div class="pills cP" role="group" aria-labelledby="cL2"><button type="button" data-c="eur">EUR</button><button type="button" data-c="usd">USD</button></div>
+     <div class="pills tP" role="group" aria-label="Teams"><button type="button" data-t="with">With Teams</button><button type="button" data-t="without">Without Teams (EEA)</button></div>
+    </div>
+    <div><button type="button" class="btn" id="rst">Reset to example</button></div>
+   </div>
+
+   <div class="out" aria-live="polite">
+    <div class="small" id="selN"></div>
+    <div class="big" id="big"></div>
+    <div class="sub"><span>per year <b id="yr"></b></span><span>per employee / month <b id="pu"></b></span><span>agent usage <b id="ush"></b></span></div>
+    <div class="strat" id="strat"></div>
+    <div class="brk" id="brk"></div>
+    <p class="work" id="work"></p>
+   </div>
+  </div>
+  <p class="small" style="margin-top:14px" id="cN"></p>
+ </div>
+</section>
+
+<section class="band" aria-labelledby="lh">
+ <div class="wrap">
+  <h2 id="lh">Four ways to get Copilot, priced per user per month</h2>
+  <p>Column height is drawn to price. Every Microsoft 365 user already has Copilot Chat; the paid tiers add Copilot inside the apps and free use of agents over your company data.</p>
+  <div class="ladder" id="ladder"></div>
+ </div>
+</section>
+
+<section class="band panel" aria-labelledby="uh">
+ <div class="wrap">
+  <h2 id="uh"></h2>
+  <p>Copilot Studio agents, autonomous agents and agents used by people without a Copilot licence draw down Copilot Credits. Each activity has a fixed credit rate.</p>
+  <div class="cols">
+   <div class="scroll">
+    <table>
+     <thead><tr><th>Agent activity</th><th class="r">Credits</th><th class="r">Pay-as-you-go</th><th class="r">Pack rate</th><th>Copilot-licensed user</th></tr></thead>
+     <tbody id="rates"></tbody>
+    </table>
+    <p class="small" style="margin-top:8px" id="rN"></p>
+   </div>
+   <div>
+    <div class="box">
+     <h3>Three ways to buy credits</h3>
+     <table><tbody id="buy"></tbody></table>
+     <p class="small" style="margin-top:10px" id="buyN"></p>
+    </div>
+    <div class="box" style="margin-top:12px">
+     <h3>The break-even rule</h3>
+     <p id="be"></p>
+    </div>
+   </div>
+  </div>
+ </div>
+</section>
+
+<section class="band dk" aria-labelledby="dh">
+ <div class="wrap">
+  <h2 id="dh">How to decide</h2>
+  <div class="cols">
+   <div id="dec"></div>
+   <div>
+    <h3>What changed in 2026</h3>
+    <ol class="tl">
+     <li><time>1 May 2026</time><span>Microsoft 365 E7 and Agent 365 generally available</span></li>
+     <li><time>1 July 2026</time><span>E3 rises to $39 and E5 to $60 (USD list) at new terms and renewals</span></li>
+     <li><time>31 Dec 2026</time><span>Copilot Business promotional price and partner E7 promotions end</span></li>
+     <li><time>Early 2027</time><span>Pay-as-you-go on by default for new partner-sold Copilot Business licences (partner-reported)</span></li>
+    </ol>
+   </div>
+  </div>
+ </div>
+</section>
+
+<footer class="band panel" aria-labelledby="sh2">
+ <div class="wrap">
+  <h2 id="sh2" style="font-size:24px">Sources and caveats</h2>
+  <p class="small">Prices checked on Microsoft's US and Finnish websites on 7 December 2026. List prices per user per month on annual commitment, excluding VAT, Enterprise Agreement discounts and partner promotions. In the EEA, suites are sold with or without Teams; Teams EEA is €7.41 per user if bought separately. Euro pay-as-you-go credits are billed through Azure in local currency, so the euro credit rate shown is an estimate at Microsoft's euro pack price ratio. Items marked partner-reported were not confirmed on a Microsoft page. Confirm current pricing with your Microsoft partner before you buy.</p>
+  <p class="small"><b>Prepared by Harri Juntunen and Juha Karjalainen, Gofore AI Advisory.</b> This guide is independent analysis of public Microsoft list prices and is not a Microsoft offer.</p>
+  <ul class="src">
+   <li><a href="https://www.microsoft.com/en-us/microsoft-365/enterprise/microsoft365-plans-and-pricing">Microsoft 365 Enterprise plans, US</a> (E3, E5, E7, Copilot, Agent 365 in USD)</li>
+   <li><a href="https://www.microsoft.com/fi-fi/microsoft-365/enterprise/microsoft365-plans-and-pricing">Microsoft 365 Enterprise plans, Finland</a> (EUR, with and without Teams)</li>
+   <li><a href="https://www.microsoft.com/en-us/microsoft-365/copilot/business">Microsoft 365 Copilot Business, US</a> and <a href="https://www.microsoft.com/fi-fi/microsoft-365/copilot/business">Finland</a></li>
+   <li><a href="https://techcommunity.microsoft.com/blog/microsoft_365blog/microsoft-365-e7-and-agent-365-are-now-generally-available/4516295">Microsoft 365 blog: E7 and Agent 365 generally available</a></li>
+   <li><a href="https://www.microsoft.com/de-de/security/business/microsoft-entra-pricing">Microsoft Entra pricing, Germany</a> (Entra Suite €10.40)</li>
+   <li><a href="https://office365itpros.com/2026/03/17/is-the-new-agent-365-worth-99/">Office 365 for IT Pros on E7</a> (Entra Suite $12)</li>
+   <li><a href="https://www.microsoft.com/en-us/copilot/pricing/copilot-studio">Copilot Studio pricing, US</a> and <a href="https://www.microsoft.com/de-de/microsoft-copilot/microsoft-copilot-studio">Germany</a> (credit packs)</li>
+   <li><a href="https://www.microsoft.com/licensing/guidance/CopilotCreditsGuide">Microsoft Copilot Credits licensing guide</a> ($0.01 per credit, pre-purchase tiers)</li>
+   <li><a href="https://learn.microsoft.com/en-us/microsoft-copilot-studio/requirements-messages-management">Microsoft Learn: Copilot Studio billing rates</a></li>
+   <li><a href="https://learn.microsoft.com/en-us/microsoft-copilot-studio/billing-licensing">Microsoft Learn: billing and licensing</a></li>
+   <li><a href="https://www.trustedtechteam.com/blogs/microsoft-365/how-much-is-microsoft-365-e7-pricing-2026">E7 partner promotions to 31 Dec 2026</a> (partner-reported)</li>
+  </ul>
+ </div>
+</footer>
+
+<script>
+{
+const PR={
+ usd:{sym:'$',dec:false,with:{E3:39,E5:60,E7:99},without:null,COP:30,ENT:12,A365:15,BUS:21,BUSP:18,PACK:200,CR:.01,crApprox:false,region:'US list price'},
+ eur:{sym:'€',dec:true,with:{E3:37.78,E5:58.13,E7:91.92},without:{E3:30.36,E5:50.71,E7:84.51},COP:26,ENT:10.40,A365:13,BUS:18.20,BUSP:15.60,PACK:173.30,CR:173.30/200*.01,crApprox:true,region:'Finland list price, excl. VAT'}
+};
+const TX={suite:'var(--bg)',cop:'#fff',ent:'#0E3D50',a365:'#0E3D50',e7:'var(--bg)',use:'#0E3D50'};
+const C={suite:'var(--slate)',cop:'var(--red)',ent:'var(--ent)',a365:'var(--a365)',e7:'var(--deep)',use:'var(--use)'};
+const NAMES={suite:'Microsoft 365 suite',cop:'Microsoft 365 Copilot',ent:'Entra Suite',a365:'Agent 365',e7:'E7 (all four)',use:'Agent usage (credits)'};
+const DEF={n:1000,sh:30,q:20,r:5000,a:3,x:10000,m:'payg',s:'e5s',c:'eur',t:'with'};
+let st={...DEF};
+try{const s=JSON.parse(localStorage.getItem('copilotCost3')||'null');if(s)st={...DEF,...s}}catch(e){}
+const $=id=>document.getElementById(id);
+const P=()=>PR[st.c];
+const S=()=>{const p=P();return (st.t==='without'&&p.without)?p.without:p.with};
+const noTeams=()=>st.t==='without'&&!!P().without;
+/* money: unit prices keep cents in EUR; totals rounded */
+const m=(v,d)=>{const p=P();if(d===undefined)d=p.dec||v%1?2:0;return p.sym+v.toLocaleString('en-US',{minimumFractionDigits:d,maximumFractionDigits:d})};
+const T=v=>m(v,0);
+const segs=(parts,max,lbl)=>parts.map(([k,v])=>`<div class="seg" style="flex:0 0 ${v/max*100}%;background:${C[k]};color:${TX[k]}" title="${NAMES[k]} ${m(v)}">${lbl&&v/max>.11?m(v,P().dec?0:0):''}</div>`).join('');
+
+function renderStatic(){
+ const p=P(),s=S(),nt=noTeams();
+ const parts=s.E5+p.COP+p.ENT+p.A365,save=parts-s.E7,delta=s.E7-(s.E5+p.COP),extra=p.ENT+p.A365;
+ for(const g of document.querySelectorAll('.cP'))for(const b of g.children)b.setAttribute('aria-pressed',b.dataset.c===st.c);
+ for(const g of document.querySelectorAll('.tP'))for(const b of g.children){b.disabled=!p.without;b.setAttribute('aria-pressed',b.dataset.t===(p.without?st.t:'with'))}
+ $('hl').textContent=`Copilot adds ${m(p.COP)} a user to E5. E7 bundles it for ${m(s.E7)}, and agents are billed by use on top.`;
+ document.querySelector('.cn').textContent=`Per-user monthly ${p.region}, ${st.c.toUpperCase()}${nt?', without Teams':''}`;
+ const ST=[
+  {n:'Microsoft 365 E3',d:'Office apps, Windows, core security',p:[['suite',s.E3]]},
+  {n:'Microsoft 365 E5',d:nt?'Adds Defender, Purview, Power BI Pro':'Adds Defender, Purview, Teams Phone, Power BI Pro',p:[['suite',s.E5]]},
+  {n:'E5 + Copilot',d:'Copilot in every app',p:[['suite',s.E5],['cop',p.COP]]},
+  {n:'E5 + Copilot + Entra Suite + Agent 365',d:'Bought separately',p:[['suite',s.E5],['cop',p.COP],['ent',p.ENT],['a365',p.A365]]},
+  {n:'Microsoft 365 E7',d:'Frontier Suite: the same four',p:[['e7',s.E7]],ghost:parts}
+ ];
+ $('stack').innerHTML=ST.map(r=>{const t=r.p.reduce((a,b)=>a+b[1],0);return `<div class="row"><div class="rl"><b>${r.n}</b>${r.d}</div><div class="trk">${r.ghost?`<div class="ghost" style="width:100%" title="Saving against buying separately"></div>`:''}<div class="bar">${segs(r.p,parts,true)}</div></div><div class="val">${m(t)}</div></div>`}).join('');
+ $('key').innerHTML=['suite','cop','ent','a365','e7'].map(k=>`<span><i style="background:${C[k]}"></i>${NAMES[k]}</span>`).join('')+`<span><i style="border:1.5px dashed var(--red)"></i>${m(save)} E7 saving</span>`;
+ $('stN').textContent=`E7 costs ${m(save)} less than buying E5, Microsoft 365 Copilot, Entra Suite and Agent 365 separately, and only ${m(delta)} more than E5 with Copilot. No suite includes the Copilot Credits that agents consume.`;
+ const pk=p.PACK/25000;
+ const F=[
+  [m(s.E5),'Microsoft 365 E5',st.c==='usd'?'<span class="up">+$3</span> from $57 on 1 July 2026':(nt?`With Teams: ${m(p.with.E5)}`:`Without Teams (EEA): ${m(p.without.E5)}`)],
+  [m(p.COP),'Microsoft 365 Copilot','Add-on per user, on top of the suite'],
+  [m(s.E7),'Microsoft 365 E7',nt?`With Teams: ${m(p.with.E7)}`:(p.without?`Without Teams (EEA): ${m(p.without.E7)}`:'Generally available 1 May 2026')],
+  [(p.crApprox?'≈':'')+m(p.CR,st.c==='usd'?2:4),'Copilot Credit, pay-as-you-go',`${m(pk,st.c==='usd'?3:4)} in ${m(p.PACK)} packs of 25,000; up to 20% off prepaid`]
+ ];
+ $('figs').innerHTML=F.map(f=>`<div class="fg"><div class="n">${f[0]}</div><div class="l">${f[1]}</div><div class="c">${f[2]}</div></div>`).join('');
+ const LAD=[
+  {n:'Copilot Chat',p:0,c:'var(--rule)',u:'included with Microsoft 365',l:['Secure web-grounded AI chat with enterprise data protection','Agents available, billed per use in Copilot Credits','Who: every Entra ID user with an eligible subscription']},
+  {n:'Copilot Business',p:p.BUS,c:'var(--ent)',u:`up to 300 users · ${m(p.BUSP)} promotion to 31 Dec 2026`,l:['Copilot in Word, Excel, PowerPoint, Outlook, Teams','For organisations under 300 seats','Add-on to Microsoft 365 Business plans']},
+  {n:'Microsoft 365 Copilot',p:p.COP,c:'var(--red)',u:'add-on to E3, E5 and others',l:['Copilot in all Microsoft 365 apps, grounded in your mail, files and meetings','Researcher and Analyst agents','Agent use in Chat, Teams and SharePoint not charged']},
+  {n:'Microsoft 365 E7',p:s.E7,c:'var(--deep)',u:'complete suite, replaces E5',l:['E5 + Microsoft 365 Copilot','Entra Suite: Zero Trust access, identity governance','Agent 365: agent registry, security and governance','Agent compute still billed in credits']}
+ ];
+ $('ladder').innerHTML=LAD.map(r=>`<div class="rung"><div class="cw"><div class="col" style="height:${Math.max(3,r.p/s.E7*100)}%;background:${r.c}"></div></div><div class="p">${r.p?m(r.p):m(0,0)}</div><h3>${r.n}</h3><div class="u">${r.u}</div><ul>${r.l.map(x=>`<li>${x}</li>`).join('')}</ul></div>`).join('');
+ $('uh').textContent=`Agents are metered: one grounded answer costs about ${st.c==='usd'?'12 cents':'10 euro cents'}`;
+ const RATES=[['Classic (scripted) answer',1,'No charge'],['Generative answer',2,'No charge in Chat, Teams, SharePoint'],['Tenant graph grounding (your M365 data)',10,'No charge in Chat, Teams, SharePoint'],['Agent action (incl. computer use)',5,'Billed'],['Agent flow, per 100 actions',13,'Billed'],['Content processing, per page',8,'Billed'],['Gen AI voice, per minute',35,'Billed'],['Grounded question (answer + grounding)',12,'No charge']];
+ const ap=p.crApprox?'≈':'';
+ $('rates').innerHTML=RATES.map(([a,c,f],i)=>`<tr${i==RATES.length-1?' style="font-weight:600"':''}><td>${a}</td><td class="r">${c}</td><td class="r">${ap}${m(c*p.CR,st.c==='usd'?2:3)}</td><td class="r">${m(c*pk,3)}</td><td>${f}</td></tr>`).join('');
+ $('rN').textContent=`Credit rates: Microsoft Learn, Copilot Studio billing rates (updated 4 Dec 2026). Reasoning models add 10 credits per 1,000 tokens. Pack rate assumes a fully used ${m(p.PACK)} pack.${p.crApprox?' Euro pay-as-you-go is estimated.':''}`;
+ $('buy').innerHTML=[[`Pay-as-you-go via Azure`,`${ap}${m(p.CR,st.c==='usd'?2:4)} / credit`],['Capacity pack, 25,000 credits',`${m(p.PACK)} / month`],['Annual pre-purchase, 300k to 300M credits','5% to 20% off']].map(r=>`<tr><td>${r[0]}</td><td class="r">${r[1]}</td></tr>`).join('');
+ $('buyN').textContent=`Pre-purchased credits expire at the end of the year. Partners report that new Copilot Business licences will have pay-as-you-go on by default from early 2027, capped at 4,000 credits (about ${m(4000*p.CR,0)}) per user per month unless the admin changes it.`;
+ const cr=Math.round(p.COP/p.CR/100)*100,q=Math.round(p.COP/p.CR/12);
+ $('be').innerHTML=`A ${m(p.COP)} licence equals about ${cr.toLocaleString('en-US')} credits. A Chat-only user who asks a grounded agent more than <b>${q} questions a month</b> costs more in credits than a licence, before counting Copilot in Word, Excel, Outlook and Teams.`;
+ $('dec').innerHTML=`<p><b>License the heavy users, meter the rest.</b> Give Microsoft 365 Copilot to people who live in Outlook, Teams and Office documents. Keep occasional users on free Copilot Chat and let agent use run on credits; at 20 grounded questions a month they cost about ${m(240*p.CR,2)} each.</p>
+ <p><b>Choose E7 when you would buy Entra Suite or Agent 365 anyway.</b> E7 costs ${m(delta)} more than E5 with Copilot and brings ${m(extra)} of list-price products: Entra Suite for Zero Trust access and identity governance, Agent 365 for registering, securing and governing agents. Without that need, E5 plus Copilot is cheaper.</p>
+ <p><b>Budget agents separately from seats.</b> No licence includes Copilot Credits for autonomous or customer-facing agents. Set a monthly cap per environment, start on pay-as-you-go to measure real use, then move steady demand to packs or a pre-purchase.</p>
+ <p><b>Check your real price.</b> Enterprise Agreement levels, partner promotions and currency all change these numbers. In the EEA, decide early whether you buy suites with Teams or without Teams plus Teams EEA. Through 31 December 2026 several partners offer E7 introductory discounts of 10 to 15%.</p>`;
+ $('cN').textContent=`The opening values are an example organisation, not a quote. Prices: ${p.region}${noTeams()?', without Teams':''}. Licensed users' agent questions in Copilot Chat, Teams and SharePoint are not charged under Microsoft's fair-use terms; autonomous and customer-facing agents are billed for everyone.`;
+}
+
+const TIERS=[[3e5,.05],[1.5e6,.06],[3e6,.07],[1.5e7,.08],[3e7,.10],[7.5e7,.12],[1.5e8,.14],[2.25e8,.17],[3e8,.20]];
+function creditCost(c){
+ const p=P();
+ if(st.m==='payg')return{cost:c*p.CR,how:`pay-as-you-go at ${p.crApprox?'≈':''}${m(p.CR,st.c==='usd'?2:4)}`};
+ if(st.m==='pack'){const k=Math.floor(c/25000),rem=c-k*25000,payg=rem*p.CR,extra=Math.min(payg,p.PACK),pk=k+(payg>p.PACK?1:0);return{cost:k*p.PACK+extra,how:`${pk} pack${pk==1?'':'s'} of 25,000${payg<=p.PACK&&rem>0?' + pay-as-you-go overage':''}`}}
+ const yr=c*12;if(!yr)return{cost:0,how:'no pre-purchase needed'};
+ const t=TIERS.find(t=>t[0]>=yr);const [q,d]=t?t:[yr,.20];
+ return{cost:q*p.CR*(1-d)/12,how:`${(q/1e6).toLocaleString('en-US')}M-credit annual pre-purchase at ${Math.round(d*100)}% off, shown per month`};
+}
+function calc(){
+ const p=P(),s=S(),N=st.n,K=Math.round(N*st.sh/100),perRun=2+10+5*st.a;
+ const STR=[
+  {id:'e3s',n:'E3 + Copilot for licensed users',lic:K,p:[['suite',N*s.E3],['cop',K*p.COP]]},
+  {id:'e5s',n:'E5 + Copilot for licensed users',lic:K,p:[['suite',N*s.E5],['cop',K*p.COP]]},
+  {id:'mix',n:'E7 for licensed users, E5 for the rest',lic:K,p:[['suite',(N-K)*s.E5],['e7',K*s.E7]]},
+  {id:'e5a',n:'E5 + Copilot for everyone',lic:N,p:[['suite',N*s.E5],['cop',N*p.COP]]},
+  {id:'e7a',n:'E7 for everyone',lic:N,p:[['e7',N*s.E7]]}
+ ];
+ return STR.map(o=>{const un=N-o.lic;const cc=un*st.q*12,ca=st.r*perRun,cx=st.x*2,c=cc+ca+cx;const u=creditCost(c);const seat=o.p.reduce((a,b)=>a+b[1],0);return{...o,cc,ca,cx,c,u,seat,tot:seat+u.cost,perRun}});
+}
+function sync(){for(const k of ['n','sh','q','r','a','x'])$(k).value=st[k]}
+function render(){
+ $('nO').textContent=st.n.toLocaleString('en-US');
+ $('shO').textContent=`${st.sh}% · ${Math.round(st.n*st.sh/100).toLocaleString('en-US')} people`;
+ $('qO').textContent=st.q;
+ for(const b of $('shP').children)b.setAttribute('aria-pressed',+b.dataset.v===st.sh);
+ for(const b of $('mP').children)b.setAttribute('aria-pressed',b.dataset.v===st.m);
+ const R=calc(),mx=Math.max(...R.map(r=>r.tot)),lo=Math.min(...R.map(r=>r.tot));
+ $('strat').innerHTML=R.map(r=>`<button type="button" class="st" data-s="${r.id}" aria-pressed="${r.id===st.s}"><span class="nm">${r.n}${r.tot===lo?'<span class="tg">lowest</span>':''}</span><span class="trk"><span class="bar">${segs([...r.p,['use',r.u.cost]].filter(p=>p[1]>0),mx,false)}</span></span><span class="val">${T(r.tot)}</span></button>`).join('');
+ const X=R.find(r=>r.id===st.s)||R[1];
+ $('selN').textContent=X.n+' · per month';
+ $('big').textContent=T(X.tot);
+ $('yr').textContent=T(X.tot*12);
+ $('pu').textContent=m(X.tot/Math.max(1,st.n),2);
+ $('ush').textContent=X.tot?Math.round(X.u.cost/X.tot*100)+'% of bill':'0%';
+ $('brk').innerHTML=[...X.p,['use',X.u.cost]].filter(p=>p[1]>0).map(([k,v])=>`<div><span><i style="display:inline-block;width:11px;height:11px;margin-right:8px;background:${C[k]}"></i>${NAMES[k]}</span><span>${T(v)}</span></div>`).join('');
+ const un=st.n-X.lic;
+ $('work').textContent=`Credits per month: ${X.c.toLocaleString('en-US')} = ${un.toLocaleString('en-US')} Chat-only users × ${st.q} questions × 12 (${X.cc.toLocaleString('en-US')}) + ${st.r.toLocaleString('en-US')} runs × ${X.perRun} credits (${X.ca.toLocaleString('en-US')}) + ${st.x.toLocaleString('en-US')} customer messages × 2 (${X.cx.toLocaleString('en-US')}). Bought as ${X.u.how}.`;
+ try{localStorage.setItem('copilotCost3',JSON.stringify(st))}catch(e){}
+}
+const num=(v,lo,hi)=>{v=Math.round(+v);return isFinite(v)?Math.min(hi,Math.max(lo,v)):lo};
+$('n').addEventListener('input',e=>{st.n=num(e.target.value,1,500000);render()});
+$('sh').addEventListener('input',e=>{st.sh=num(e.target.value,0,100);render()});
+$('q').addEventListener('input',e=>{st.q=num(e.target.value,0,200);render()});
+$('r').addEventListener('input',e=>{st.r=num(e.target.value,0,1e8);render()});
+$('a').addEventListener('input',e=>{st.a=num(e.target.value,0,50);render()});
+$('x').addEventListener('input',e=>{st.x=num(e.target.value,0,1e9);render()});
+$('shP').addEventListener('click',e=>{const b=e.target.closest('button');if(b){st.sh=+b.dataset.v;sync();render()}});
+$('mP').addEventListener('click',e=>{const b=e.target.closest('button');if(b){st.m=b.dataset.v;render()}});
+$('strat').addEventListener('click',e=>{const b=e.target.closest('button');if(b){st.s=b.dataset.s;render()}});
+for(const g of document.querySelectorAll('.cP'))g.addEventListener('click',e=>{const b=e.target.closest('button');if(b){st.c=b.dataset.c;renderStatic();render()}});
+for(const g of document.querySelectorAll('.tP'))g.addEventListener('click',e=>{const b=e.target.closest('button');if(b&&!b.disabled){st.t=b.dataset.t;renderStatic();render()}});
+$('rst').addEventListener('click',()=>{const c=st.c,t=st.t;st={...DEF,c,t};sync();render()});
+sync();renderStatic();render();
+}
+</script>
+</body>
+</html>
